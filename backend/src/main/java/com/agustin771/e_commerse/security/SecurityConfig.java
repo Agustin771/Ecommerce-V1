@@ -126,25 +126,6 @@ public class SecurityConfig {
                         ).permitAll()
 
                         .requestMatchers(
-                                "/",
-                                "/index.html",
-                                "/assets/**",
-                                "/favicon.ico",
-                                "/favicon.svg",
-                                "/icons.svg",
-                                "/compra/**",
-                                "/carrito",
-                                "/login",
-                                "/registro",
-                                "/verificar-email",
-                                "/recuperar-password",
-                                "/restablecer-password",
-                                "/admin",
-                                "/producto/**",
-                                "/productos/**"
-                        ).permitAll()
-
-                        .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/products",
                                 "/api/products/*",
@@ -160,6 +141,14 @@ public class SecurityConfig {
                                 "/prueba",
                                 "/prueba/**"
                         ).hasRole("ADMIN")
+
+                        .requestMatchers(request -> {
+                            String path = request.getServletPath();
+                            if (path == null) {
+                                path = "";
+                            }
+                            return !path.startsWith("/api") && !path.startsWith("/auth");
+                        }).permitAll()
 
                         .anyRequest().authenticated()
                 )

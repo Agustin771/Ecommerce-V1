@@ -7,8 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class SpaForwardController {
 
     @GetMapping({
-            "/compra/resultado",
-            "/compra",
+            "/compra/**",
             "/carrito",
             "/login",
             "/registro",
@@ -16,11 +15,15 @@ public class SpaForwardController {
             "/recuperar-password",
             "/restablecer-password",
             "/admin",
-            "/productos",
-            "/productos/{id}",
-            "/producto/{id}"
+            "/admin/**",
+            "/productos/**",
+            "/producto/**"
     })
-    public String forwardReact() {
+    public String forwardKnown() {
+        return "forward:/index.html";
+    }
+    @GetMapping("/{path:[^\\.]+}")
+    public String forwardUnknown() {
         return "forward:/index.html";
     }
 }

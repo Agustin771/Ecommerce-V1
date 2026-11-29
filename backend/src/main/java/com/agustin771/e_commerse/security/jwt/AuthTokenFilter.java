@@ -56,17 +56,19 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             "/auth/logout"
     );
 
-    @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-
         String path = request.getServletPath();
+        if (path == null) {
+            path = "";
+        }
 
         return PUBLIC_ENDPOINTS.contains(path)
                 || path.equals("/")
                 || path.equals("/index.html")
                 || path.startsWith("/assets/")
                 || path.equals("/favicon.svg")
-                || path.equals("/icons.svg");
+                || path.equals("/icons.svg")
+                || (!path.startsWith("/api") && !path.startsWith("/auth"));
     }
 
     @Override
