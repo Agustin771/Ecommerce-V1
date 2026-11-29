@@ -1,0 +1,132 @@
+.not-found-page {
+  min-height: calc(100vh - 76px - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 91, 219, 0.12), transparent),
+    #f8f9fb;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e9ebef;
+  border-radius: 20px;
+  padding: 48px 36px 40px;
+  box-shadow: 0 12px 40px rgba(37, 37, 75, 0.06);
+}
+
+.not-found-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+  background: #f0effc;
+  color: #635bdb;
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.not-found-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f0effc, #e8e6fa);
+  color: #635bdb;
+}
+
+.not-found-title {
+  font-family: Manrope, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #20242d;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.not-found-text {
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.not-found-primary {
+  min-width: 170px;
+}
+
+.not-found-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 170px;
+  padding: 13px 20px;
+  border-radius: 8px;
+  border: 1px solid #d7dce3;
+  background: #fff;
+  color: #263244;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.not-found-secondary:hover {
+  background: #f3f5f8;
+  border-color: #aeb8c6;
+}
+
+.not-found-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #85869a;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.not-found-back:hover {
+  color: #635bdb;
+}
+
+@media (max-width: 480px) {
+  .not-found-card {
+    padding: 36px 22px 32px;
+  }
+
+  .not-found-title {
+    font-size: 24px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+  }
+
+  .not-found-primary,
+  .not-found-secondary {
+    width: 100%;
+  }
+}

@@ -1,8 +1,7 @@
 import { Routes, Route } from "react-router-dom";
-
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
-
+import NotFoundPage from "./pages/NotFoundPage";
 import HomePage from "./pages/HomePage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import CartPage from "./pages/CartPage";
@@ -18,6 +17,7 @@ import "./styles/global.css";
 import "./styles/authDesign.css";
 import "./styles/adminDesign.css";
 import "./styles/purchaseResult.css";
+import "./styles/page404Desing.css"
 
 export default function App() {
   return (
@@ -50,15 +50,8 @@ export default function App() {
           <Route path="/admin" element={<AdminDashboard />} />
         </Route>
 
-        <Route
-          path="*"
-          element={
-            <main className="state-message">
-              <h1>Página no encontrada</h1>
-              <a href="/">Volver al inicio</a>
-            </main>
-          }
-        />
+        <Route path="*" element={<NotFoundPage />} />
+
       </Routes>
 
       <footer className="footer">
