@@ -1,6 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import ProtectedRoute from "./components/ProtectedRoute";
+
 import NotFoundPage from "./pages/NotFoundPage";
 import HomePage from "./pages/HomePage";
 import ProductDetailPage from "./pages/ProductDetailPage";
@@ -13,11 +12,16 @@ import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import OrderResultPage from "./pages/OrderResultPage";
 
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Footer from "./components/Footer";
+
 import "./styles/global.css";
 import "./styles/authDesign.css";
 import "./styles/adminDesign.css";
 import "./styles/purchaseResult.css";
-import "./styles/page404Desing.css"
+import "./styles/page404Desing.css";
+import "./styles/footer.css";
 
 export default function App() {
   return (
@@ -33,14 +37,8 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/registro" element={<RegisterPage />} />
         <Route path="/verificar-email" element={<VerifyEmailPage />} />
-        <Route
-          path="/recuperar-password"
-          element={<ForgotPasswordPage />}
-        />
-        <Route
-          path="/restablecer-password"
-          element={<ResetPasswordPage />}
-        />
+        <Route path="/recuperar-password" element={<ForgotPasswordPage />} />
+        <Route path="/restablecer-password" element={<ResetPasswordPage />} />
 
         <Route element={<ProtectedRoute />}>
           {/* Acá agregaremos las futuras páginas privadas del usuario */}
@@ -51,12 +49,9 @@ export default function App() {
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
-
       </Routes>
-
-      <footer className="footer">
-        <p>© 2026 Ecommerce. Todos los derechos reservados.</p>
-      </footer>
+      
+      <Footer />
     </>
   );
 }

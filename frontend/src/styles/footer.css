@@ -1,0 +1,114 @@
+.site-footer {
+  margin-top: auto;
+  background: #25254b;
+  color: #d1d0e8;
+}
+
+.site-footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 28px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+  gap: 40px;
+}
+
+.site-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Manrope, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.site-footer-logo svg {
+  color: #a5a0f0;
+}
+
+.site-footer-tagline {
+  color: #9b99c4;
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 260px;
+}
+
+.site-footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.site-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer-col h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.site-footer-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b4b2d6;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.site-footer-col a:hover {
+  color: #fff;
+}
+
+.site-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px 28px;
+  text-align: center;
+}
+
+.site-footer-bottom p {
+  color: #8e8cb8;
+  font-size: 13px;
+}
+
+/* Layout: footer siempre abajo */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Si el main no empuja el footer, esto ayuda */
+main {
+  flex: 1 0 auto;
+}
+
+@media (max-width: 800px) {
+  .site-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 20px 28px;
+  }
+
+  .site-footer-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer-links {
+    grid-template-columns: 1fr;
+  }
+}
